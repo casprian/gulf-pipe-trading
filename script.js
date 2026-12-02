@@ -11,6 +11,7 @@ const PHOTOS = {
 const ASSET_URLS = {
   haroon: new URL("./assets/haroon.png", import.meta.url).href,
   shays: new URL("./assets/shays-khalid.png", import.meta.url).href,
+  kaif: new URL("./assets/kaif.jpg", import.meta.url).href,
   eopsAward: new URL("./assets/eops-award.svg", import.meta.url).href,
 };
 const PEOPLE = [
@@ -175,6 +176,8 @@ function avatar(p, cls) {
         ? ASSET_URLS.shays
         : p.photo === "haroon"
         ? ASSET_URLS.haroon
+        : p.photo === "kaif"
+        ? ASSET_URLS.kaif
         : PHOTOS[p.photo];
     i.alt = "";
     a.appendChild(i);
@@ -355,18 +358,53 @@ function select(id, scroll) {
     c.addEventListener("click", () => select(q.id, true));
     return c;
   };
-  if (p.parent) {
-    pn.appendChild(el("h3", "profile-section-title", "Reports to"));
-    const w = el("div", "chips");
-    w.appendChild(chip(BY[p.parent]));
-    pn.appendChild(w);
+  pn.appendChild(el("h3", "profile-section-title", "Organization path"));
+  const path = [];
+  let member = p;
+  while (member) {
+    path.push(member);
+    member = member.parent ? BY[member.parent] : null;
   }
+  path.reverse();
+  const orgPath = el("ol", "org-path");
+  path.forEach((person, index) => {
+    const item = el("li", "org-path-item");
+    if (person.id === id) {
+      const current = el("span", "org-path-current", person.name);
+      current.setAttribute("aria-current", "true");
+      item.appendChild(current);
+    } else {
+      const link = chip(person);
+      link.classList.add("org-path-link");
+      item.appendChild(link);
+    }
+    item.appendChild(el("span", "org-path-role", person.role));
+    if (index < path.length - 1) {
+      item.appendChild(el("span", "org-path-connector", "›"));
+    }
+    orgPath.appendChild(item);
+  });
+  pn.appendChild(orgPath);
+
   pn.appendChild(el("h3", "profile-section-title", "Direct reports"));
   const k = KIDS(id);
   if (k.length) {
-    const w = el("div", "chips");
-    k.forEach((c) => w.appendChild(chip(c)));
-    pn.appendChild(w);
+    const reportList = el("div", "report-list");
+    k.forEach((report) => {
+      const row = el("button", "report-row");
+      row.type = "button";
+      row.addEventListener("click", () => select(report.id, true));
+      row.appendChild(avatar(report, "report-avatar"));
+      const details = el("span", "report-details");
+      details.appendChild(el("span", "report-name", report.name));
+      details.appendChild(el("span", "report-role", report.role));
+      row.appendChild(details);
+      if (report.target != null) {
+        row.appendChild(el("span", "report-target", `Target ${report.target}`));
+      }
+      reportList.appendChild(row);
+    });
+    pn.appendChild(reportList);
   } else pn.appendChild(el("p", "empty", "No direct reports."));
 
   pn.appendChild(el("h3", "profile-section-title", "EOPS values"));
