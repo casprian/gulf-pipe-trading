@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#f3f6f8" />
+    <meta name="claude:viewport-fit-sides" content="cover" />
+    <title>People &amp; Organization | Gulf Pipe Supply &amp; Services</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600&display=swap"
+    />
+    <link rel="stylesheet" href="styles.css" />
+    <script type="module" src="/script.js"></script>
+  </head>
+  <body>
+    <div class="page">
+      <header class="site-header">
+        <a class="brand" href="#org-title" aria-label="Gulf Pipe Supply and Services team">
+          <img src="assets/gulf-pipe-logo.webp" alt="" />
+          <span class="brand-copy">
+            <span class="eyebrow">Gulf Pipe Supply &amp; Services</span>
+            <span class="brand-title">People &amp; organization</span>
+          </span>
+        </a>
+        <div class="search">
+          <label class="sr-only" for="q">Search people</label>
+          <input
+            id="q"
+            type="search"
+            placeholder="Search name or role"
+            autocomplete="off"
+          />
+        </div>
+      </header>
+
+      <main>
+        <section class="org-section" aria-labelledby="org-title">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">Our people</p>
+              <h1 id="org-title">Meet the team</h1>
+              <p class="sub" id="sub"></p>
+            </div>
+            <span class="section-mark" aria-hidden="true">ORG CHART</span>
+          </div>
+          <div id="chart" aria-label="Organization chart"></div>
+        </section>
+      </main>
+    </div>
+
+    <div class="drawer-overlay" id="drawer-overlay" hidden>
+      <button
+        class="drawer-backdrop"
+        id="drawer-backdrop"
+        type="button"
+        aria-label="Close team member details"
+        tabindex="-1"
+      ></button>
+      <aside
+        class="drawer"
+        id="profile-drawer"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="profile-name"
+        aria-hidden="true"
+      >
+        <div class="drawer-heading">
+          <div>
+            <p class="eyebrow">Team profile</p>
+            <p class="drawer-heading-title">People &amp; organization</p>
+          </div>
+          <button class="drawer-close" id="drawer-close" type="button" aria-label="Close details">
+            <span aria-hidden="true">&times;</span>
+          </button>
+        </div>
+        <div class="panel" id="panel" aria-live="polite"></div>
+      </aside>
+    </div>
+  </body>
+</html>

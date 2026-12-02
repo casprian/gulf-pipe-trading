@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" role="img" aria-label="EOPS award">
+  <circle cx="60" cy="60" r="54" fill="#0F6E56"/>
+  <circle cx="60" cy="60" r="43" fill="#E1F5EE" stroke="#FFFFFF" stroke-width="3"/>
+  <path d="M60 23l8 16 18 3-13 13 3 18-16-8-16 8 3-18-13-13 18-3z" fill="#F2C77A"/>
+  <circle cx="60" cy="60" r="12" fill="#FFFFFF" stroke="#0F6E56" stroke-width="3"/>
+  <path d="M48 78h24v10H48z" fill="#FFFFFF"/>
+  <text x="60" y="104" text-anchor="middle" font-family="Arial,sans-serif" font-size="10" font-weight="700" fill="#FFFFFF">EOPS</text>
+</svg>
